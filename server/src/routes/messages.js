@@ -36,7 +36,7 @@ router.get('/', async (req, res, next) => {
 
   try {
     const [[{ total }]] = await pool.query('SELECT COUNT(*) AS total FROM messages');
-    const [messages] = await pool.execute(
+    const [messages] = await pool.query(
       'SELECT id, name, message, created_at FROM messages ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?',
       [limit, offset]
     );

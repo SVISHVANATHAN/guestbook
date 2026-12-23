@@ -24,7 +24,7 @@ npm run db:init
 npm run dev
 ```
 
-The initializer uses `server/schema.sql`, creates the configured database and messages table if absent, and adds a `created_at` index if the table exists without one. It does not drop tables or overwrite rows. The API listens on `http://localhost:5000` by default. `npm start` starts it without Nodemon.
+The initializer uses `server/schema.sql`, creates the configured database and messages table if absent, and adds a `created_at` index if the table exists without one. It does not drop tables or overwrite rows. The API listens on `http://localhost:5001` by default. `npm start` starts it without Nodemon.
 
 ## 2. Run the client
 
@@ -36,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Vite proxies `/api` requests to `http://localhost:5000`. For a different API origin, set `VITE_API_URL` in `client/.env.local` and configure `CORS_ORIGIN` in `server/.env` to the client origin.
+Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Vite proxies `/api` requests to `http://localhost:5001`. For a different API origin, set `VITE_API_URL` in `client/.env.local` and configure `CORS_ORIGIN` in `server/.env` to the client origin.
 
 ## API
 

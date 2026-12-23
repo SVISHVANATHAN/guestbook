@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const mysql = require('mysql2/promise');
 const dotenv = require('dotenv');
+const mysqlSslOptions = require('./mysql-ssl-options');
 
 const serverDirectory = path.resolve(__dirname, '..');
 const envPath = path.join(serverDirectory, '.env');
@@ -30,7 +31,8 @@ async function initializeDatabase() {
     host: settings.DB_HOST,
     port,
     user: settings.DB_USER,
-    password: settings.DB_PASSWORD || ''
+    password: settings.DB_PASSWORD || '',
+    ...mysqlSslOptions(settings.DB_SSL)
   });
 
   try {
